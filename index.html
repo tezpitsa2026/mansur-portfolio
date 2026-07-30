@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mansur — Restoran uchun Telegram Mini App</title>
+<meta name="description" content="Telegram ichida ishlaydigan to'liq buyurtma tizimi: menyu, savatcha, manzil, to'lov. Mijoz ilova o'rnatmaydi." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FBF8F3; --surface:#FFFFFF; --surface-alt:#F2ECE0;
+    --border:#ECE4D4; --text:#201B14; --muted:#948B7B;
+    --accent:#C1740A; --accent-soft:#F4E3C4; --secondary:#2F5D54;
+    --display:'Fraunces',Georgia,serif; --body:'Manrope',sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.55;}
+  a{color:inherit;}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px;}
+
+  /* NAV */
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;}
+  .nav__brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:19px;}
+  .nav__logo{width:34px;height:34px;border-radius:11px;background:var(--secondary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;}
+  .nav__tag{font-size:12px;color:var(--muted);background:var(--surface-alt);padding:6px 13px;border-radius:999px;font-weight:600;}
+
+  /* HERO */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;padding:36px 0 72px;}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);}
+  h1{font-family:var(--display);font-size:46px;line-height:1.06;font-weight:600;margin:14px 0 18px;letter-spacing:-.015em;}
+  .lead{font-size:16.5px;color:var(--muted);max-width:450px;}
+  .cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:13px;font-weight:700;font-size:14.5px;text-decoration:none;}
+  .btn--primary{background:var(--secondary);color:#fff;}
+  .btn--ghost{background:var(--surface);color:var(--text);border:1px solid var(--border);}
+  .stats{display:flex;gap:32px;margin-top:38px;}
+  .stat b{display:block;font-family:var(--display);font-size:23px;font-weight:600;}
+  .stat span{font-size:12.5px;color:var(--muted);}
+
+  /* PHONE */
+  .phone{
+    background:var(--surface);border-radius:38px;border:9px solid #1c1712;
+    width:290px;margin:0 auto;box-shadow:0 34px 64px rgba(32,27,20,.20);overflow:hidden;
+  }
+  .ph-notch{height:22px;background:#1c1712;display:flex;align-items:center;justify-content:center;}
+  .ph-notch::after{content:"";width:64px;height:6px;border-radius:4px;background:#3a322a;}
+  .ph-screen{padding:13px 11px 0;}
+  .ph-head{display:flex;align-items:center;justify-content:space-between;}
+  .ph-brand{display:flex;align-items:center;gap:8px;}
+  .ph-logo{width:26px;height:26px;border-radius:8px;background:var(--secondary);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:11px;}
+  .ph-name{font-family:var(--display);font-weight:600;font-size:13px;}
+  .ph-ic span{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--surface-alt);margin-left:4px;}
+  .ph-del{display:flex;justify-content:space-between;align-items:center;margin-top:9px;}
+  .ph-del small{display:block;color:var(--muted);font-size:8px;}
+  .ph-del strong{font-size:10px;}
+  .ph-del i{font-style:normal;font-size:9px;font-weight:700;background:var(--surface-alt);padding:5px 9px;border-radius:999px;}
+  .ph-cats{display:flex;gap:6px;margin-top:11px;overflow:hidden;}
+  .ph-chip{flex-shrink:0;width:32px;height:32px;border-radius:10px;background:var(--surface-alt);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:8.5px;}
+  .ph-chip.on{background:var(--secondary);color:#fff;}
+  .ph-h2{font-family:var(--display);font-weight:600;font-size:12.5px;margin:13px 0 8px;}
+  .ph-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .ph-card{background:var(--surface);border-radius:13px;box-shadow:0 1px 3px rgba(32,27,20,.09);overflow:hidden;}
+  .ph-img{aspect-ratio:1/1;background:linear-gradient(140deg,var(--accent-soft),var(--surface-alt));}
+  .ph-body{padding:7px 8px 8px;}
+  .ph-price{font-family:var(--display);color:var(--accent);font-weight:700;font-size:10.5px;}
+  .ph-tname{font-size:9.5px;font-weight:700;margin-top:1px;}
+  .ph-w{font-size:8px;color:var(--muted);}
+  .ph-btn{margin-top:6px;background:var(--secondary);color:#fff;border-radius:7px;text-align:center;font-size:9px;font-weight:700;padding:4px 0;}
+  .ph-nav{display:flex;justify-content:space-around;border-top:1px solid var(--border);padding:9px 0 7px;margin-top:11px;}
+  .ph-nav span{width:15px;height:15px;border-radius:5px;background:var(--surface-alt);display:block;}
+  .ph-nav .on span{background:var(--secondary);}
+
+  /* SECTIONS */
+  .section{padding:58px 0;border-top:1px solid var(--border);}
+  .s-title{font-family:var(--display);font-size:31px;font-weight:600;margin:0 0 8px;}
+  .s-desc{color:var(--muted);max-width:540px;margin:0 0 36px;}
+
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .step{background:var(--surface);border-radius:17px;padding:20px;box-shadow:0 1px 3px rgba(32,27,20,.06);}
+  .step__n{font-family:var(--display);color:var(--accent);font-size:13px;font-weight:700;}
+  .step h4{font-size:14.5px;margin:9px 0 5px;}
+  .step p{font-size:13px;color:var(--muted);margin:0;}
+
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .feature{background:var(--surface);border-radius:19px;padding:22px;box-shadow:0 1px 3px rgba(32,27,20,.06);}
+  .feature__ic{width:42px;height:42px;border-radius:13px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-family:var(--display);font-weight:700;font-size:15px;}
+  .feature h3{font-size:15.5px;margin:0 0 6px;}
+  .feature p{font-size:13.5px;color:var(--muted);margin:0;}
+
+  .stack{display:flex;flex-wrap:wrap;gap:10px;}
+  .stack span{background:var(--surface);border:1px solid var(--border);padding:10px 17px;border-radius:999px;font-size:13.5px;font-weight:700;}
+
+  /* CTA */
+  .final{background:var(--secondary);border-radius:30px;padding:52px 40px;text-align:center;color:#fff;margin:12px 0 64px;}
+  .final h2{font-family:var(--display);font-size:30px;font-weight:600;margin:0 0 10px;}
+  .final p{color:#D5E3DF;margin:0 auto 26px;max-width:460px;}
+  .final .btn--primary{background:#fff;color:var(--secondary);}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;padding-bottom:44px;}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;gap:44px;}
+    h1{font-size:34px;}
+    .flow{grid-template-columns:1fr 1fr;}
+    .features{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:600px){
+    .features,.flow{grid-template-columns:1fr;}
+    .stats{gap:22px;}
+    .final{padding:40px 24px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="nav">
+    <div class="nav__brand"><span class="nav__logo">M</span> Mansur</div>
+    <div class="nav__tag">Case study · Telegram Mini App</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Restoran · Yetkazib berish</div>
+      <h1>Telegram ichida ishlaydigan to'liq buyurtma tizimi</h1>
+      <p class="lead">Mijoz botni ochadi, menyuni ko'radi, savatchaga taom qo'shadi, manzil va to'lov usulini tanlab buyurtma beradi. Alohida ilova o'rnatish shart emas.</p>
+      <div class="cta">
+        <a class="btn btn--primary" href="https://t.me/kilichov_sotuv_bot" target="_blank" rel="noopener">Botni sinab ko'rish →</a>
+        <a class="btn btn--ghost" href="#features">Imkoniyatlar</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>~30 son.</b><span>Buyurtma berish vaqti</span></div>
+        <div class="stat"><b>9 bo'lim</b><span>Kategoriyali menyu</span></div>
+        <div class="stat"><b>0 so'm</b><span>Mijoz uchun o'rnatish</span></div>
+      </div>
+    </div>
+
+    <div class="phone">
+      <div class="ph-notch"></div>
+      <div class="ph-screen">
+        <div class="ph-head">
+          <div class="ph-brand"><span class="ph-logo">M</span><span class="ph-name">Mansur</span></div>
+          <div class="ph-ic"><span></span><span></span></div>
+        </div>
+        <div class="ph-del">
+          <div><small>Yetkazib berish</small><strong>Chilonzor tumani</strong></div>
+          <i>Manzil</i>
+        </div>
+        <div class="ph-cats">
+          <div class="ph-chip on">SH</div>
+          <div class="ph-chip">IT</div>
+          <div class="ph-chip">IG</div>
+          <div class="ph-chip">UT</div>
+          <div class="ph-chip">SL</div>
+        </div>
+        <div class="ph-h2">Sho'rvalar</div>
+        <div class="ph-grid">
+          <div class="ph-card">
+            <div class="ph-img"></div>
+            <div class="ph-body">
+              <div class="ph-price">32 000 UZS</div>
+              <div class="ph-tname">Mastava</div>
+              <div class="ph-w">350 g</div>
+              <div class="ph-btn">− 2 +</div>
+            </div>
+          </div>
+          <div class="ph-card">
+            <div class="ph-img"></div>
+            <div class="ph-body">
+              <div class="ph-price">38 000 UZS</div>
+              <div class="ph-tname">Mampar</div>
+              <div class="ph-w">350 g</div>
+              <div class="ph-btn">+</div>
+            </div>
+          </div>
+        </div>
+        <div class="ph-nav">
+          <div class="on"><span></span></div>
+          <div><span></span></div>
+          <div><span></span></div>
+          <div><span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QANDAY ISHLAYDI -->
+  <section class="section">
+    <h2 class="s-title">Qanday ishlaydi</h2>
+    <p class="s-desc">Butun jarayon Telegram ichida, uzilishlarsiz kechadi. Mijoz hech qayerga o'tmaydi.</p>
+    <div class="flow">
+      <div class="step"><div class="step__n">01</div><h4>Botni ochadi</h4><p>/start bosadi, "Menyuni ochish" tugmasi chiqadi.</p></div>
+      <div class="step"><div class="step__n">02</div><h4>Taom tanlaydi</h4><p>9 ta bo'limdan taom qo'shadi, izoh qoldiradi.</p></div>
+      <div class="step"><div class="step__n">03</div><h4>Ma'lumot kiritadi</h4><p>Manzil, telefon, to'lov usulini belgilaydi.</p></div>
+      <div class="step"><div class="step__n">04</div><h4>Xabar ketadi</h4><p>Mijozga tasdiq, administratorga buyurtma tafsiloti.</p></div>
+    </div>
+  </section>
+
+  <!-- IMKONIYATLAR -->
+  <section class="section" id="features">
+    <h2 class="s-title">Imkoniyatlar</h2>
+    <p class="s-desc">Restoran ehtiyojlari uchun tayyor funksiyalar to'plami.</p>
+    <div class="features">
+      <div class="feature"><div class="feature__ic">01</div><h3>Kategoriyali menyu</h3><p>Sho'rva, ikkinchi taom, shashlik, salat, desert, ichimlik — 9 ta bo'lim, rasm va porsiya bilan.</p></div>
+      <div class="feature"><div class="feature__ic">02</div><h3>Savatcha va izohlar</h3><p>Miqdorni o'zgartirish, har bir taomga alohida izoh, kraft paket, avtomatik hisob.</p></div>
+      <div class="feature"><div class="feature__ic">03</div><h3>Manzil va hudud</h3><p>Uy, xonadon, qavat, podyezd. Hududga qarab yetkazib berish narxi avtomatik hisoblanadi.</p></div>
+      <div class="feature"><div class="feature__ic">04</div><h3>To'lov usullari</h3><p>Naqd pul, Payme, Click. Tanlangan usul buyurtma bilan birga administratorga yetadi.</p></div>
+      <div class="feature"><div class="feature__ic">05</div><h3>Olib ketish rejimi</h3><p>Mijoz o'zi olib ketishni tanlasa, manzil so'ralmaydi va yetkazib berish narxi olib tashlanadi.</p></div>
+      <div class="feature"><div class="feature__ic">06</div><h3>Admin xabarnomasi</h3><p>Har bir buyurtma to'liq tafsiloti bilan guruh yoki admin chatga darhol tushadi.</p></div>
+    </div>
+  </section>
+
+  <!-- TEXNOLOGIYALAR -->
+  <section class="section">
+    <h2 class="s-title">Texnologiyalar</h2>
+    <p class="s-desc">Tez ishga tushadigan, arzon xizmat ko'rsatiladigan va kengaytirishga tayyor stack.</p>
+    <div class="stack">
+      <span>HTML / CSS / JavaScript</span>
+      <span>Telegram WebApp SDK</span>
+      <span>Node.js</span>
+      <span>Telegraf</span>
+      <span>Vercel Serverless</span>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="final">
+    <h2>Restoraningiz uchun shunday tizim kerakmi?</h2>
+    <p>Menyu, brend ranglari, yetkazib berish hududlari va to'lov usullari sizning biznesingizga moslab sozlanadi.</p>
+    <a class="btn btn--primary" href="https://t.me/kilichov_sotuv_bot" target="_blank" rel="noopener">Demoni ochish</a>
+  </div>
+
+  <footer>Mansur — portfolio uchun tayyorlangan namuna loyiha.</footer>
+</div>
+
+</body>
+</html>
