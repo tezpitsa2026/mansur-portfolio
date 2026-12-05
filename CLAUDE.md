@@ -35,13 +35,14 @@ npm run dev            # http://localhost:3000
 ## Deploy tartibi
 
 1. O'zgarishlarni lokal tekshiring (`npm run dev`, Playwright bilan ekran rasmlari).
-2. `solar-mini-app/` papkasidan production'ga deploy:
+2. **Repo ildizidan** (`mansur-portfolio/`) production'ga deploy:
    ```bash
-   cd solar-mini-app
    npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"
    ```
-   - Vercel loyiha nomi: **`solar-mini-app`** (papka nomidan olinadi; `.vercel/` papkasi gitga kirmaydi).
+   - Vercel loyiha nomi: **`solar-mini-app`**. Loyihada **Root Directory = `solar-mini-app`** o'rnatilgan, shuning uchun buyruq `solar-mini-app/` ichidan emas, repo ildizidan ishga tushiriladi.
+   - Ildizdagi `.vercel/project.json` loyihani `solar-mini-app` ga bog'laydi (gitga kirmaydi). Yo'q bo'lsa: `npx vercel link --yes --project solar-mini-app --token "$VERCEL_TOKEN"`.
    - Cloud sessiyada token tarmoq proksisi orqali `api.vercel.com` ga avtomatik qo'shiladi; `--token` ga `-` belgisiz istalgan placeholder bering (masalan `proxyinjectedplaceholder`).
+   - Vercel loyihasi GitHub'ga ham ulangan (production branch: `main`): `main` ga push qilinsa, Vercel `solar-mini-app/` ni o'zi deploy qiladi; boshqa branch'lar preview bo'ladi.
 3. Natijada chiqqan `Production URL` ni egasiga yozing.
 4. Bot sozlamalari o'zgargan bo'lsa yoki yangi domen bo'lsa — `https://solar-mini-app.vercel.app/api/setup` ni ochish kifoya.
 5. Vercel loyihasida **Deployment Protection → Vercel Authentication** o'chiq bo'lishi kerak, aks holda Telegram foydalanuvchilari saytni ocholmaydi.
