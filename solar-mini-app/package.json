@@ -1,0 +1,11 @@
+{
+  "name": "solar-mini-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Quyosh paneli Telegram Mini App (sotuv + o'rnatish)",
+  "scripts": {
+    "dev": "node dev-server.mjs"
+  },
+  "engines": { "node": "22.x" }
+}
