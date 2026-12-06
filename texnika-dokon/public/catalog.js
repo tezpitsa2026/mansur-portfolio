@@ -1,0 +1,90 @@
+// Kategoriyalar va mahsulotlar (namunaviy). Admin «Boshqaruv» bo'limidan o'zgartirsa, serverdagi katalog ishlatiladi.
+window.CATEGORIES = [
+  { id: "tv", name: "Televizorlar", emoji: "📺", art: "tv" },
+  { id: "fridge", name: "Muzlatkichlar", emoji: "🧊", art: "fridge" },
+  { id: "wash", name: "Kir yuvish", emoji: "🫧", art: "wash" },
+  { id: "vacuum", name: "Changyutgichlar", emoji: "🧹", art: "vacuum" },
+  { id: "ac", name: "Konditsionerlar", emoji: "❄️", art: "ac" },
+  { id: "kitchen", name: "Oshxona", emoji: "🍳", art: "microwave" },
+  { id: "care", name: "Go'zallik va uy", emoji: "💇", art: "dryer" }
+];
+const UNS = (id) => `https://unsplash.com/photos/${id}/download?w=800`;
+window.PRODUCTS = [
+  { id: "samsung-55-du7100", cat: "tv", brand: "Samsung", name: "Samsung 55\" Crystal UHD 4K DU7100", price: 6490000, oldPrice: 7290000, warranty: 24, art: "tv", hit: true, photo: UNS("3GQb_qH29X0"),
+    desc: "Yorqin va tiniq 4K tasvir, Tizen Smart TV: YouTube, Netflix, IPTV. Ingichka ramka, ovozli boshqaruv.",
+    specs: [["Diagonal", "55\" (139 sm)"], ["Ruxsat", "4K UHD 3840×2160"], ["Smart TV", "Tizen OS"], ["HDR", "HDR10+"], ["Chastota", "60 Hz"], ["Wi-Fi / Bluetooth", "Bor"], ["Portlar", "3× HDMI, 2× USB"]] },
+  { id: "lg-65-oled-c4", cat: "tv", brand: "LG", name: "LG 65\" OLED evo C4", price: 22900000, warranty: 24, art: "tv", isNew: true, photo: UNS("RDg0Xz_KBdY"),
+    desc: "Har bir piksel o'zi yonadi — haqiqiy qora rang va cheksiz kontrast. O'yinlar uchun 144 Hz.",
+    specs: [["Diagonal", "65\" (164 sm)"], ["Matritsa", "OLED evo"], ["Ruxsat", "4K UHD"], ["Chastota", "144 Hz"], ["Smart TV", "webOS 24"], ["Ovoz", "40 W, Dolby Atmos"]] },
+  { id: "artel-43-au20h", cat: "tv", brand: "Artel", name: "Artel 43\" Smart TV AU20H", price: 3190000, oldPrice: 3590000, warranty: 36, art: "tv", photo: UNS("FxyIJxK8juA"),
+    desc: "O'zbekistonda ishlab chiqarilgan arzon va ishonchli Smart TV. Android TV, Google Play.",
+    specs: [["Diagonal", "43\" (109 sm)"], ["Ruxsat", "4K UHD"], ["Smart TV", "Android TV 11"], ["Wi-Fi", "Bor"], ["Portlar", "3× HDMI, 2× USB"]] },
+
+  { id: "samsung-rf65", cat: "fridge", brand: "Samsung", name: "Samsung French Door RF65 (3 eshikli)", price: 18900000, warranty: 24, art: "fridge", photo: UNS("U1S7fDPMpf8"),
+    desc: "Katta oila uchun 3 eshikli muzlatkich: suv va muz dispenseri, Twin Cooling Plus — mahsulotlar uzoq yangi turadi.",
+    specs: [["Hajmi", "647 l"], ["Tizim", "No Frost"], ["Energiya klassi", "A+"], ["Dispenser", "Suv va muz"], ["O'lchami", "91×178×73 sm"], ["Kompressor", "Digital Inverter (10 yil kafolat)"]] },
+  { id: "lg-gc-b257", cat: "fridge", brand: "LG", name: "LG Side-by-Side GC-B257", price: 14500000, oldPrice: 15900000, warranty: 24, art: "fridge", hit: true, photo: UNS("VXpecFNeSzc"),
+    desc: "Ikki eshikli keng muzlatkich, suv dispenseri, inverter kompressor — tejamkor va jim.",
+    specs: [["Hajmi", "613 l"], ["Tizim", "Total No Frost"], ["Energiya klassi", "A++"], ["Dispenser", "Suv"], ["Shovqin", "36 dB"]] },
+  { id: "artel-hd455", cat: "fridge", brand: "Artel", name: "Artel HD 455 RWEN No Frost", price: 5290000, warranty: 36, art: "fridge", photo: UNS("HiQxzJy1e8w"),
+    desc: "Ikki kamerali, No Frost — muz qotmaydi. Elektron displey, tezkor muzlatish rejimi.",
+    specs: [["Hajmi", "345 l"], ["Tizim", "No Frost"], ["Energiya klassi", "A+"], ["Balandligi", "186 sm"]] },
+
+  { id: "lg-f2v5", cat: "wash", brand: "LG", name: "LG F2V5 8 kg Steam", price: 6890000, oldPrice: 7490000, warranty: 24, art: "wash", hit: true, photo: UNS("HPiqJ1uVnW8"),
+    desc: "Bug' bilan yuvish allergenlarni 99,9% yo'qotadi. AI DD — mato turini o'zi aniqlaydi.",
+    specs: [["Yuklash", "8 kg"], ["Siqish", "1200 ayl/min"], ["Dvigatel", "Inverter Direct Drive"], ["Dasturlar", "14 ta"], ["Bug'", "Bor (Steam)"], ["Energiya klassi", "A+++"]] },
+  { id: "samsung-ww80", cat: "wash", brand: "Samsung", name: "Samsung WW80 EcoBubble 8 kg", price: 6290000, warranty: 24, art: "wash", photo: UNS("nUL_PP69IPA"),
+    desc: "EcoBubble — sovuq suvda ham sifatli yuvadi, elektr tejaydi. Smartfondan boshqarish.",
+    specs: [["Yuklash", "8 kg"], ["Siqish", "1400 ayl/min"], ["Texnologiya", "EcoBubble"], ["Wi-Fi", "SmartThings"]] },
+  { id: "artel-wf60", cat: "wash", brand: "Artel", name: "Artel WF60 6 kg", price: 3190000, warranty: 36, art: "wash", photo: UNS("n6Fe4z-2Oys"),
+    desc: "Ixcham va tejamkor kir yuvish mashinasi, 15 daqiqalik tezkor yuvish.",
+    specs: [["Yuklash", "6 kg"], ["Siqish", "1000 ayl/min"], ["Dasturlar", "16 ta"], ["Chuqurligi", "40 sm"]] },
+
+  { id: "dreame-l20", cat: "vacuum", brand: "Dreame", name: "Dreame L20 Ultra robot changyutgich", price: 8900000, warranty: 12, art: "robot", isNew: true, photo: UNS("jijn81tGakA"),
+    desc: "Changni tortadi va polni yuvadi, o'zini o'zi tozalaydi. Xaritani eslab qoladi, smartfondan boshqariladi.",
+    specs: [["Turi", "Robot (quruq + nam)"], ["Quvvat", "7000 Pa"], ["Batareya", "180 daqiqa"], ["Stansiya", "Avto-tozalash, quritish"], ["Navigatsiya", "LiDAR"]] },
+  { id: "xiaomi-g11", cat: "vacuum", brand: "Xiaomi", name: "Xiaomi G11 simsiz vertikal", price: 4190000, oldPrice: 4690000, warranty: 12, art: "vacuum", photo: UNS("D971boKoaC8"),
+    desc: "Yengil simsiz changyutgich: uy, mashina va mebel uchun. Olinadigan batareya.",
+    specs: [["Turi", "Vertikal, simsiz"], ["Quvvat", "185 AW"], ["Batareya", "60 daqiqa"], ["Og'irligi", "1,5 kg"]] },
+  { id: "samsung-vc18", cat: "vacuum", brand: "Samsung", name: "Samsung VC18 konteynerli", price: 1690000, warranty: 24, art: "vacuum", photo: UNS("rHfTdK9YU2Q"),
+    desc: "Qopsiz, siklonli changyutgich — kuchli tortish, oson tozalanadi.",
+    specs: [["Turi", "Konteynerli (siklon)"], ["Quvvat", "1800 W"], ["Konteyner", "2 l"], ["Shnur", "7 m"]] },
+
+  { id: "artel-12hj", cat: "ac", brand: "Artel", name: "Artel Inverter 12 (35 m² gacha)", price: 4590000, oldPrice: 5190000, warranty: 36, art: "ac", hit: true, photo: UNS("ItJsBJlf5Qw"),
+    desc: "Inverter konditsioner: yozda sovutadi, qishda isitadi. Elektrni 40% gacha tejaydi. O'rnatish bilan.",
+    specs: [["Maydon", "35 m² gacha"], ["Turi", "Split, inverter"], ["Rejim", "Sovutish / isitish"], ["Freon", "R32"], ["Shovqin", "24 dB"]] },
+  { id: "midea-18", cat: "ac", brand: "Midea", name: "Midea Breezeless 18 (50 m² gacha)", price: 7890000, warranty: 24, art: "ac", photo: UNS("ocFQ9L4w0Tk"),
+    desc: "Shamolsiz sovutish — havo yumshoq tarqaladi. Wi-Fi orqali boshqarish.",
+    specs: [["Maydon", "50 m² gacha"], ["Turi", "Split, inverter"], ["Wi-Fi", "Bor"], ["Energiya klassi", "A++"]] },
+
+  { id: "samsung-ms23", cat: "kitchen", brand: "Samsung", name: "Samsung MS23 mikroto'lqinli pech, 23 l", price: 1390000, warranty: 24, art: "microwave", photo: UNS("0b19HoqaZCw"),
+    desc: "Keramik ichki qoplama — tirnalmaydi, oson tozalanadi. 6 ta avto-dastur.",
+    specs: [["Hajmi", "23 l"], ["Quvvat", "800 W"], ["Boshqaruv", "Sensorli"], ["Ichki qoplama", "Bio-keramika"]] },
+  { id: "lg-neochef-25", cat: "kitchen", brand: "LG", name: "LG NeoChef 25 l, inverter", price: 1790000, oldPrice: 1990000, warranty: 24, art: "microwave", photo: UNS("1eWGq_l_DuU"),
+    desc: "Inverter — ovqat bir tekis isiydi. Smart Inverter bilan muzdan tez eritish.",
+    specs: [["Hajmi", "25 l"], ["Quvvat", "1000 W"], ["Gril", "Bor"], ["Texnologiya", "Smart Inverter"]] },
+  { id: "artel-gaz-plita", cat: "kitchen", brand: "Artel", name: "Artel gaz plita, 4 konforka + duxovka", price: 3490000, warranty: 36, art: "stove", photo: UNS("aPoF91L-n6k"),
+    desc: "4 ta gaz konforka, 55 l duxovka, gaz nazorati va elektr yondirgich.",
+    specs: [["Konforka", "4 ta gaz"], ["Duxovka", "55 l, gaz"], ["Gaz nazorati", "Bor"], ["O'lchami", "50×85×60 sm"]] },
+  { id: "bosch-kettle", cat: "kitchen", brand: "Bosch", name: "Bosch elektr choynak 1,7 l", price: 590000, warranty: 24, art: "kettle", photo: UNS("uqk9RAzm6lk"),
+    desc: "Tez qaynaydi, avtomatik o'chadi, olinadigan filtr.",
+    specs: [["Hajmi", "1,7 l"], ["Quvvat", "2400 W"], ["Korpus", "Zanglamas po'lat"]] },
+  { id: "delonghi-espresso", cat: "kitchen", brand: "De'Longhi", name: "De'Longhi espresso qahva mashinasi", price: 5990000, oldPrice: 6590000, warranty: 24, art: "coffee", photo: UNS("SlmAbDleLL4"),
+    desc: "Uyda haqiqiy espresso va kapuchino: 15 bar bosim, sut ko'pirtirgich.",
+    specs: [["Bosim", "15 bar"], ["Suv idishi", "1,1 l"], ["Kapuchinator", "Bor"], ["Quvvat", "1350 W"]] },
+
+  { id: "dyson-supersonic", cat: "care", brand: "Dyson", name: "Dyson Supersonic fen", price: 6290000, warranty: 24, art: "dryer", hit: true, photo: UNS("a8d92VSxeDw"),
+    desc: "Sochni tez quritadi va qizib ketishdan himoya qiladi. 5 ta nasadka bilan.",
+    specs: [["Quvvat", "1600 W"], ["Rejimlar", "4 harorat, 3 tezlik"], ["Nasadkalar", "5 ta"], ["Ion", "Bor"]] },
+  { id: "philips-fen", cat: "care", brand: "Philips", name: "Philips fen 2100 W", price: 490000, warranty: 24, art: "dryer", photo: UNS("a5Ekb8Q3q-0"),
+    desc: "Kuchli va arzon fen, ionlash funksiyasi — soch silliq va yaltiroq.",
+    specs: [["Quvvat", "2100 W"], ["Rejimlar", "3 harorat, 2 tezlik"], ["Ion", "Bor"]] },
+  { id: "philips-azur", cat: "care", brand: "Philips", name: "Philips Azur bug'li dazmol", price: 890000, oldPrice: 990000, warranty: 24, art: "iron", photo: UNS("gma1zfS3_6E"),
+    desc: "Kuchli bug' zarbasi, yopishmaydigan taglik, kuyishdan himoya.",
+    specs: [["Quvvat", "2600 W"], ["Bug' zarbasi", "220 g"], ["Taglik", "SteamGlide Plus"], ["Suv idishi", "300 ml"]] }
+];
+window.PROMOS = [
+  { title: "Muddatli to'lov 0%", sub: "3 oyga ustamasiz — pasport bilan", bg: "linear-gradient(135deg,#2563eb,#7c3aed)", art: "tv", cat: "tv" },
+  { title: "Konditsionerlar −12%", sub: "O'rnatish bepul · yozga tayyorlaning", bg: "linear-gradient(135deg,#0ea5e9,#0d9488)", art: "ac", cat: "ac" },
+  { title: "Bepul yetkazib berish", sub: "3 mln so'mdan ortiq xaridlarga", bg: "linear-gradient(135deg,#f97316,#e11d48)", art: "fridge", cat: "fridge" }
+];
