@@ -7,6 +7,7 @@ Repo egasi dasturchi emas — javoblarni o'zbek tilida, oddiy so'zlar bilan va q
 | Papka | Nima | Vercel loyiha nomi | Production manzil |
 |---|---|---|---|
 | `solar-mini-app/` | Quyosh paneli Telegram Mini App (sotuv + o'rnatish) | `solar-mini-app` | https://solar-mini-app.vercel.app |
+| `telefon-dokon/` | Telefon do'kon DEMO: oldi-sotdi, IMEI (kamera bilan skaner), mijozlar, oylik hisobot | `telefon-dokon-demo` | https://telefon-dokon-demo.vercel.app (deploy qilingach) |
 | `index.html` (ildiz) | Restoran mini app portfolio sahifasi | — | — |
 
 ## solar-mini-app tuzilishi
@@ -47,3 +48,18 @@ npm run dev            # http://localhost:3000
 4. Bot sozlamalari o'zgargan bo'lsa yoki yangi domen bo'lsa — `https://solar-mini-app.vercel.app/api/setup` ni ochish kifoya.
 5. Vercel loyihasida **Deployment Protection → Vercel Authentication** o'chiq bo'lishi kerak, aks holda Telegram foydalanuvchilari saytni ocholmaydi.
 6. O'zgarishlarni git'ga commit qilib, ishchi branch'ga push qiling.
+
+## telefon-dokon (demo) tuzilishi va deploy
+
+- `public/` — faqat statik sayt, server va bot yo'q (demo). Ma'lumotlar foydalanuvchi telefonida (`localStorage`, kalit `mh_db_v1`) saqlanadi.
+  - `app.js` — butun interfeys: kirish (ega PIN / sotuvchi), asosiy sahifa, ombor, kirim/sotuv formalari, mijozlar, oylik hisobot, sozlamalar (zaxira nusxa, demo/tozalash).
+  - `data.js` — brendlar/modellar, IMEI Luhn tekshiruvi, demo ma'lumot generatori.
+  - `scanner.js` — kamera orqali IMEI shtrix-kodini o'qish (BarcodeDetector, bo'lmasa `vendor/zxing.min.js` — @zxing/library 0.21.3, Apache-2.0).
+- Demo ega PIN-kodi: `1234`.
+- Lokal: `cd telefon-dokon && npm run dev` → http://localhost:3000
+- Deploy (**`telefon-dokon/` papkasi ichidan**, Vercel loyihasi `telefon-dokon-demo` ga bog'langan; `.vercel/` gitga kirmaydi):
+  ```bash
+  cd telefon-dokon
+  npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"
+  ```
+  Yo'q bo'lsa avval: `npx vercel link --yes --project telefon-dokon-demo --token "$VERCEL_TOKEN"`.
