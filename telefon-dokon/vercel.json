@@ -1,0 +1,8 @@
+{
+  "framework": null,
+  "buildCommand": "echo static-site",
+  "outputDirectory": "public",
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "Permissions-Policy", "value": "camera=(self)" }] }
+  ]
+}

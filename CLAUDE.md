@@ -7,7 +7,10 @@ Repo egasi dasturchi emas — javoblarni o'zbek tilida, oddiy so'zlar bilan va q
 | Papka | Nima | Vercel loyiha nomi | Production manzil |
 |---|---|---|---|
 | `solar-mini-app/` | Quyosh paneli Telegram Mini App (sotuv + o'rnatish) | `solar-mini-app` | https://solar-mini-app.vercel.app |
+| `telefon-dokon/` | Telefon do'kon DEMO: oldi-sotdi, IMEI (kamera bilan skaner), mijozlar, oylik hisobot | `telefon-dokon-demo` | https://telefon-dokon-demo.vercel.app |
+| `texnika-dokon/` | Maishiy texnika do'koni DEMO (TexnoMarket): katalog, savat, muddatli to'lov, buyurtma botga, **Boshqaruv** bo'limi | `texnika-dokon-demo` | https://texnika-dokon-demo.vercel.app |
 | `index.html` (ildiz) | Restoran mini app portfolio sahifasi | — | — |
+| `README.md` + `docs/screenshots/` | GitHub portfolio sahifasi (inglizcha): barcha demolar, havolalar, skrinshotlar | — | — |
 
 ## solar-mini-app tuzilishi
 
@@ -47,3 +50,34 @@ npm run dev            # http://localhost:3000
 4. Bot sozlamalari o'zgargan bo'lsa yoki yangi domen bo'lsa — `https://solar-mini-app.vercel.app/api/setup` ni ochish kifoya.
 5. Vercel loyihasida **Deployment Protection → Vercel Authentication** o'chiq bo'lishi kerak, aks holda Telegram foydalanuvchilari saytni ocholmaydi.
 6. O'zgarishlarni git'ga commit qilib, ishchi branch'ga push qiling.
+
+## telefon-dokon (demo) tuzilishi va deploy
+
+- `public/` — faqat statik sayt, server va bot yo'q (demo). Ma'lumotlar foydalanuvchi telefonida (`localStorage`, kalit `mh_db_v1`) saqlanadi.
+  - `app.js` — butun interfeys: kirish (ega PIN / sotuvchi), asosiy sahifa, ombor, kirim/sotuv formalari, mijozlar, oylik hisobot, sozlamalar (zaxira nusxa, demo/tozalash).
+  - `data.js` — brendlar/modellar, IMEI Luhn tekshiruvi, demo ma'lumot generatori.
+  - `scanner.js` — kamera orqali IMEI shtrix-kodini o'qish (BarcodeDetector, bo'lmasa `vendor/zxing.min.js` — @zxing/library 0.21.3, Apache-2.0).
+- Demo ega PIN-kodi: `1234`.
+- Lokal: `cd telefon-dokon && npm run dev` → http://localhost:3000
+- Vercel loyihasi `telefon-dokon-demo` (prj_pZ0Cifeji1hqBE7BbuL7gKuEcyhN): GitHub'ga ulangan, **Root Directory = `telefon-dokon`**, `main` ga push → avtomatik production deploy.
+- Qo'lda deploy (**repo ildizidan**, chunki Root Directory o'rnatilgan):
+  ```bash
+  VERCEL_ORG_ID=team_OGT8t80GjzAPVVWeb2m8Kghw VERCEL_PROJECT_ID=prj_pZ0Cifeji1hqBE7BbuL7gKuEcyhN npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"
+  ```
+
+## texnika-dokon (demo) tuzilishi va deploy
+
+- Pitsa mini app (`tezpitsa2026/mansurbek-pizza-miniapp`) asosida qurilgan: bot + buyurtma + telefondan boshqaruv.
+- `public/config.js` — do'kon nomi (TexnoMarket), telefon, yetkazib berish narxi/bepul chegarasi, olib ketish manzili, muddatli to'lov foizlari (`installment`).
+- `public/catalog.js` — bo'limlar, 22 ta namunaviy mahsulot (narx, eski narx, kafolat, xususiyatlar, Unsplash rasmlari), aksiya bannerlari.
+- `public/art.js` — chizilgan (SVG) rasmlar; haqiqiy rasm yuklanmasa avtomatik shu ko'rinadi.
+- `public/app.js` — butun interfeys: katalog, qidiruv, sevimlilar, mahsulot sahifasi (muddatli to'lov hisob-kitobi), savat, rasmiylashtirish, buyurtmalar tarixi, **Boshqaruv** (faqat ADMIN_CHAT_ID dagi foydalanuvchilarga ko'rinadi).
+- `api/` — `order.js` (buyurtma → admin), `admin.js` (rasm yuklash, katalogni saqlash), `menu.js` (saqlangan katalog), `bot.js`, `setup.js`; saqlash joyi — Vercel Blob `texnika-menu`.
+- Muhit o'zgaruvchilari: `ADMIN_CHAT_ID` (2072698300), `BLOB_READ_WRITE_TOKEN` (avtomatik) — o'rnatilgan; `TELEGRAM_BOT_TOKEN` — egasi o'zi kiritadi.
+- Lokal: `cd texnika-dokon && npm install && npm run dev`; Blob'siz sinash uchun `LOCAL_STORE_DIR=.localstore`.
+- Vercel loyihasi `texnika-dokon-demo` (prj_ihCvA4sG01BmlEPppRu9EQbuoFzg): GitHub'ga ulangan, **Root Directory = `texnika-dokon`**, `main` ga push → avtomatik production deploy.
+- Qo'lda deploy (**repo ildizidan**, chunki Root Directory o'rnatilgan):
+  ```bash
+  VERCEL_ORG_ID=team_OGT8t80GjzAPVVWeb2m8Kghw VERCEL_PROJECT_ID=prj_ihCvA4sG01BmlEPppRu9EQbuoFzg npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"
+  ```
+- Bot ulangach: `https://texnika-dokon-demo.vercel.app/api/setup` ni ochish.

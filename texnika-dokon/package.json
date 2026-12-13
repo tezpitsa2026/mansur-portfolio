@@ -1,0 +1,16 @@
+{
+  "name": "texnika-dokon-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Maishiy texnika do'koni Telegram Mini App (demo, Vercel)",
+  "scripts": {
+    "dev": "node dev-server.mjs"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}

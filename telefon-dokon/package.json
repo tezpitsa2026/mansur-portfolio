@@ -1,0 +1,9 @@
+{
+  "name": "telefon-dokon-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Telefon do'kon uchun oldi-sotdi, IMEI va oylik hisobot (Telegram Mini App demo)",
+  "scripts": { "dev": "node dev-server.mjs" },
+  "engines": { "node": "22.x" }
+}
