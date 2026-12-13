@@ -10,6 +10,7 @@ Repo egasi dasturchi emas — javoblarni o'zbek tilida, oddiy so'zlar bilan va q
 | `telefon-dokon/` | Telefon do'kon DEMO: oldi-sotdi, IMEI (kamera bilan skaner), mijozlar, oylik hisobot | `telefon-dokon-demo` | https://telefon-dokon-demo.vercel.app |
 | `texnika-dokon/` | Maishiy texnika do'koni DEMO (TexnoMarket): katalog, savat, muddatli to'lov, buyurtma botga, **Boshqaruv** bo'limi | `texnika-dokon-demo` | https://texnika-dokon-demo.vercel.app |
 | `index.html` (ildiz) | Restoran mini app portfolio sahifasi | — | — |
+| `README.md` + `docs/screenshots/` | GitHub portfolio sahifasi (inglizcha): barcha demolar, havolalar, skrinshotlar | — | — |
 
 ## solar-mini-app tuzilishi
 
@@ -58,12 +59,11 @@ npm run dev            # http://localhost:3000
   - `scanner.js` — kamera orqali IMEI shtrix-kodini o'qish (BarcodeDetector, bo'lmasa `vendor/zxing.min.js` — @zxing/library 0.21.3, Apache-2.0).
 - Demo ega PIN-kodi: `1234`.
 - Lokal: `cd telefon-dokon && npm run dev` → http://localhost:3000
-- Deploy (**`telefon-dokon/` papkasi ichidan**, Vercel loyihasi `telefon-dokon-demo` ga bog'langan; `.vercel/` gitga kirmaydi):
+- Vercel loyihasi `telefon-dokon-demo` (prj_pZ0Cifeji1hqBE7BbuL7gKuEcyhN): GitHub'ga ulangan, **Root Directory = `telefon-dokon`**, `main` ga push → avtomatik production deploy.
+- Qo'lda deploy (**repo ildizidan**, chunki Root Directory o'rnatilgan):
   ```bash
-  cd telefon-dokon
-  npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"
+  VERCEL_ORG_ID=team_OGT8t80GjzAPVVWeb2m8Kghw VERCEL_PROJECT_ID=prj_pZ0Cifeji1hqBE7BbuL7gKuEcyhN npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"
   ```
-  Yo'q bo'lsa avval: `npx vercel link --yes --project telefon-dokon-demo --token "$VERCEL_TOKEN"`.
 
 ## texnika-dokon (demo) tuzilishi va deploy
 
@@ -75,10 +75,9 @@ npm run dev            # http://localhost:3000
 - `api/` — `order.js` (buyurtma → admin), `admin.js` (rasm yuklash, katalogni saqlash), `menu.js` (saqlangan katalog), `bot.js`, `setup.js`; saqlash joyi — Vercel Blob `texnika-menu`.
 - Muhit o'zgaruvchilari: `ADMIN_CHAT_ID` (2072698300), `BLOB_READ_WRITE_TOKEN` (avtomatik) — o'rnatilgan; `TELEGRAM_BOT_TOKEN` — egasi o'zi kiritadi.
 - Lokal: `cd texnika-dokon && npm install && npm run dev`; Blob'siz sinash uchun `LOCAL_STORE_DIR=.localstore`.
-- Deploy (**`texnika-dokon/` papkasi ichidan**, `.vercel/` gitga kirmaydi):
+- Vercel loyihasi `texnika-dokon-demo` (prj_ihCvA4sG01BmlEPppRu9EQbuoFzg): GitHub'ga ulangan, **Root Directory = `texnika-dokon`**, `main` ga push → avtomatik production deploy.
+- Qo'lda deploy (**repo ildizidan**, chunki Root Directory o'rnatilgan):
   ```bash
-  cd texnika-dokon
-  npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"
+  VERCEL_ORG_ID=team_OGT8t80GjzAPVVWeb2m8Kghw VERCEL_PROJECT_ID=prj_ihCvA4sG01BmlEPppRu9EQbuoFzg npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"
   ```
-  Yo'q bo'lsa avval: `npx vercel link --yes --project texnika-dokon-demo --token "$VERCEL_TOKEN"`.
 - Bot ulangach: `https://texnika-dokon-demo.vercel.app/api/setup` ni ochish.
