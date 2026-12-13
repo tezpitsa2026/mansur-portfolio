@@ -73,7 +73,9 @@ npm run dev            # http://localhost:3000
 - `public/art.js` — chizilgan (SVG) rasmlar; haqiqiy rasm yuklanmasa avtomatik shu ko'rinadi.
 - `public/app.js` — butun interfeys: katalog, qidiruv, sevimlilar, mahsulot sahifasi (muddatli to'lov hisob-kitobi), savat, rasmiylashtirish, buyurtmalar tarixi, **Boshqaruv** (faqat ADMIN_CHAT_ID dagi foydalanuvchilarga ko'rinadi).
 - `api/` — `order.js` (buyurtma → admin), `admin.js` (rasm yuklash, katalogni saqlash), `menu.js` (saqlangan katalog), `bot.js`, `setup.js`; saqlash joyi — Vercel Blob `texnika-menu`.
-- Muhit o'zgaruvchilari: `ADMIN_CHAT_ID` (2072698300), `BLOB_READ_WRITE_TOKEN` (avtomatik) — o'rnatilgan; `TELEGRAM_BOT_TOKEN` — egasi o'zi kiritadi.
+- **AI-sotuvchi** (bot chatida): `api/_lib/ai.js` — Claude (`@anthropic-ai/sdk`, Messages API, qo'lda tool loop). Toollar: `search_products`, `get_product`, `installment_plans`, `submit_order` (buyurtma → ADMIN_CHAT_ID), `request_callback`. Katalogni `api/_lib/catalog.js` o'qiydi (Blob'dagi admin katalogi yoki `public/catalog.js`; `vercel.json` → `includeFiles`). Suhbat xotirasi server xotirasida (2 soat / 40 xabar), mijozga soatiga 30 savol limiti. `ANTHROPIC_API_KEY` bo'lmasa bot oddiy rejimda ishlaydi. `/api/setup` Claude'ga haqiqiy sinov savoli yuborib natijani ko'rsatadi.
+- Muhit o'zgaruvchilari: `ADMIN_CHAT_ID` (2072698300), `BLOB_READ_WRITE_TOKEN` (avtomatik) — o'rnatilgan; `TELEGRAM_BOT_TOKEN` va `ANTHROPIC_API_KEY` — egasi o'zi kiritadi (chatda so'ramang); ixtiyoriy `AI_MODEL` (standart `claude-opus-5-5`).
+- Cloud sessiyada Anthropic kaliti network secret sifatida saqlanmaydi — AI'ni haqiqiy sinash production'da (Telegram'da) qilinadi.
 - Lokal: `cd texnika-dokon && npm install && npm run dev`; Blob'siz sinash uchun `LOCAL_STORE_DIR=.localstore`.
 - Vercel loyihasi `texnika-dokon-demo` (prj_ihCvA4sG01BmlEPppRu9EQbuoFzg): GitHub'ga ulangan, **Root Directory = `texnika-dokon`**, `main` ga push → avtomatik production deploy.
 - Qo'lda deploy (**repo ildizidan**, chunki Root Directory o'rnatilgan):

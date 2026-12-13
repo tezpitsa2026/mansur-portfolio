@@ -192,6 +192,7 @@
     return `<div class="search">${IC.search}<input id="search" type="search" placeholder="Televizor, muzlatkich, brend…" value="${esc(state.q)}" autocomplete="off" enterkeyhint="search"><button class="search-clear ${q ? "" : "hidden"}" data-action="clear-search" aria-label="Tozalash">${IC.close}</button></div>
       <div id="home-top" class="${q ? "hidden" : ""}">
         <div class="hscroll" style="margin-top:12px">${window.PROMOS.map((pr, i) => `<button class="promo" style="background:${pr.bg}" data-action="promo" data-i="${i}"><b>${esc(pr.title)}</b><span>${esc(pr.sub)}</span><div class="p-art">${window.drawnArt(pr.art)}</div></button>`).join("")}</div>
+        ${inTg && store.get("ai", false) ? `<button class="ai-card" data-action="ai-chat"><span class="ai-ico">🤖</span><span><b>AI-maslahatchi</b><small>Qaysi texnika mos kelishini so'rang — botga yozing</small></span><span class="ai-go">›</span></button>` : ""}
         <div class="cats">${CATS.filter(c => catCount(c.id)).map(c => `<button class="cat-tile ${state.cat === c.id ? "active" : ""}" data-action="cat" data-cat="${c.id}"><span class="ci">${window.drawnArt(c.art)}</span>${esc(c.name)}</button>`).join("")}</div>
         ${sale.length ? `<div class="section-h">🔥 Chegirmalar</div><div class="hscroll">${sale.map(p => card(p, true)).join("")}</div>` : ""}
       </div>
@@ -500,6 +501,7 @@
           const inp = $("#f-phone"); if (inp) inp.value = fmtPhone(f.phone); clearError("phone");
         });
         break;
+      case "ai-chat": haptic("light"); if (inTg && tgv("6.2") && tg.showPopup) tg.showPopup({ title: "AI-maslahatchi", message: "Do'kon yopiladi — bot chatiga savolingizni yozing. Masalan: «4 kishilik oilaga muzlatkich, 10 mln gacha».", buttons: [{ id: "go", type: "default", text: "Chatga o'tish" }, { type: "cancel" }] }, (b) => { if (b === "go") tg.close(); }); else if (inTg) tg.close(); break;
       case "adm-new": openEditor(null); break;
       case "adm-edit": openEditor(id); break;
       case "adm-toggle": e.stopPropagation(); toggleAvailable(id); break;
@@ -550,6 +552,7 @@
     try {
       const r = await fetch("/api/menu", { cache: "no-store" });
       const d = await r.json();
+      if (d && typeof d.ai === "boolean" && d.ai !== store.get("ai", false)) { store.set("ai", d.ai); if (!state.stack.length && state.tab === "home") render(); }
       const cached = store.get("menu", null);
       if (d && Array.isArray(d.products) && d.products.length) {
         if (cached && cached.updatedAt === d.updatedAt) return false;

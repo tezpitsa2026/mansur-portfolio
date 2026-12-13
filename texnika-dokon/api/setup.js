@@ -1,4 +1,5 @@
 import { tgCall, botToken, adminChatIds, webhookSecret, appUrl, escHtml } from "./_lib/telegram.js";
+import { aiReady, aiSelfTest } from "./_lib/ai.js";
 
 // Brauzerda bir marta oching: https://<sayt>/api/setup
 // Botni mini app'ga avtomatik ulaydi va natijani ko'rsatadi.
@@ -19,15 +20,23 @@ export default async function handler(req, res) {
       await step("Webhook (bot /start ga javob beradi)", () => tgCall("setWebhook", { url: url + "/api/bot", secret_token: webhookSecret(), allowed_updates: ["message"], drop_pending_updates: true }).then(() => url + "/api/bot"));
       await step("Menyu tugmasi «Do'kon» → mini app", () => tgCall("setChatMenuButton", { menu_button: { type: "web_app", text: "Do'kon", web_app: { url: url + "/" } } }).then(() => url));
       await step("Bot buyruqlari", async () => {
-        await tgCall("setMyCommands", { commands: [{ command: "start", description: "Do'konni ochish" }, { command: "id", description: "Telegram ID raqamim" }] });
-        await tgCall("setMyCommands", { language_code: "ru", commands: [{ command: "start", description: "Открыть магазин" }, { command: "id", description: "Мой Telegram ID" }] });
+        await tgCall("setMyCommands", { commands: [{ command: "start", description: "Boshidan boshlash" }, { command: "id", description: "Telegram ID raqamim" }] });
+        await tgCall("setMyCommands", { language_code: "ru", commands: [{ command: "start", description: "Начать сначала" }, { command: "id", description: "Мой Telegram ID" }] });
         return "/start, /id";
       });
       await step("Bot tavsifi", async () => {
-        await tgCall("setMyDescription", { description: "📺 Maishiy texnika do'koni: televizor, muzlatkich, kir yuvish mashinasi, changyutgich va boshqalar. Naqd, karta yoki muddatli to'lov. «Do'kon» tugmasini bosing." });
+        await tgCall("setMyDescription", { description: "📺 Maishiy texnika do'koni: televizor, muzlatkich, kir yuvish mashinasi, changyutgich va boshqalar. Naqd, karta yoki muddatli to'lov.\n\n🤖 Savolingizni yozing — AI-maslahatchi texnika tanlashga yordam beradi. Yoki «Do'kon» tugmasini bosing." });
         await tgCall("setMyShortDescription", { short_description: "Maishiy texnika — muddatli to'lov va yetkazib berish" });
         return "";
       });
+      if (!aiReady()) {
+        steps.push({ ok: true, title: "AI-sotuvchi o'chiq", note: "Yoqish uchun Vercel'ga ANTHROPIC_API_KEY qo'shing va Redeploy qiling. Usiz ham do'kon to'liq ishlaydi." });
+      } else {
+        await step("AI-sotuvchi (Claude) — sinov savoli", async () => {
+          const t = await aiSelfTest();
+          return `Ishlayapti · ${t.model} · javob: «${t.preview}»${t.minimal ? " (oddiy rejim)" : ""}`;
+        });
+      }
       const admins = adminChatIds();
       if (!admins.length) {
         steps.push({ ok: false, title: "Admin ID (ADMIN_CHAT_ID)", note: "Qo'shilmagan — buyurtmalar sizga kelmaydi. Botga /id yozing, chiqqan raqamni Vercel'ga ADMIN_CHAT_ID nomi bilan qo'shing va Redeploy qiling." });

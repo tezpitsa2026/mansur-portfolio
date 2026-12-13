@@ -241,3 +241,10 @@ img.photo.ok { opacity: 1; }
 .adm-photo-btns .btn { height: 44px; font-size: 15px; cursor: pointer; }
 .adm-photo-btns .btn.disabled { opacity: .6; pointer-events: none; }
 .adm-del { margin-top: 18px; background: var(--red-soft); color: var(--red); }
+
+/* AI-maslahatchi kartasi */
+.ai-card { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 12px; padding: 12px 14px; border-radius: 18px; background: var(--card); box-shadow: var(--shadow); text-align: left; }
+.ai-card .ai-ico { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 14px; font-size: 22px; background: linear-gradient(135deg, #2563eb, #7c3aed); }
+.ai-card b { display: block; font-size: 15px; }
+.ai-card small { display: block; color: var(--hint); font-size: 13px; margin-top: 2px; }
+.ai-card .ai-go { margin-left: auto; font-size: 24px; color: var(--hint); }
