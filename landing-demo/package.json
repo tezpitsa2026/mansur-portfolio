@@ -1,0 +1,11 @@
+{
+  "name": "landing-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Turar-joy majmuasi landing sahifasi + lidlarni Telegram'ga va CRM'ga yuborish (demo, Vercel)",
+  "scripts": {
+    "dev": "node dev-server.mjs"
+  },
+  "engines": { "node": "22.x" }
+}

@@ -9,6 +9,7 @@ Repo egasi dasturchi emas — javoblarni o'zbek tilida, oddiy so'zlar bilan va q
 | `solar-mini-app/` | Quyosh paneli Telegram Mini App (sotuv + o'rnatish) | `solar-mini-app` | https://solar-mini-app.vercel.app |
 | `telefon-dokon/` | Telefon do'kon DEMO: oldi-sotdi, IMEI (kamera bilan skaner), mijozlar, oylik hisobot | `telefon-dokon-demo` | https://telefon-dokon-demo.vercel.app |
 | `texnika-dokon/` | Maishiy texnika do'koni DEMO (TexnoMarket): katalog, savat, muddatli to'lov, buyurtma botga, **Boshqaruv** bo'limi | `texnika-dokon-demo` | https://texnika-dokon-demo.vercel.app |
+| `landing-demo/` | Landing sahifa DEMO (Bog'zor Residence, turar-joy): rejalar, bo'lib to'lash kalkulyatori, kviz, lidlar → Telegram (holat tugmalari) + Google Sheets, demo CRM `/crm` | — (hali deploy qilinmagan) | — |
 | `index.html` (ildiz) | Restoran mini app portfolio sahifasi | — | — |
 | `README.md` + `docs/screenshots/` | GitHub portfolio sahifasi (inglizcha): barcha demolar, havolalar, skrinshotlar | — | — |
 
@@ -83,3 +84,12 @@ npm run dev            # http://localhost:3000
   VERCEL_ORG_ID=team_OGT8t80GjzAPVVWeb2m8Kghw VERCEL_PROJECT_ID=prj_ihCvA4sG01BmlEPppRu9EQbuoFzg npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"
   ```
 - Bot ulangach: `https://texnika-dokon-demo.vercel.app/api/setup` ni ochish.
+
+## landing-demo (demo) tuzilishi
+
+- Ko'chmas mulk (turar-joy majmuasi) landing sahifasi, uz/ru. Batafsil: `landing-demo/QOLLANMA.md` (Google Sheets Apps Script kodi ham shu yerda).
+- `public/config.js` (kompaniya, narx/m², bo'lib to'lash, rejalar, `botUsername`), `public/texts.js` (matnlar uz/ru), `public/app.js` (sayt), `public/leads.js` (umumiy: holatlar, UTM manba, brauzerdagi demo CRM ombori `ld_leads_v1`), `public/art.js` (SVG bino va rejalar), `public/crm.html|js|css` (demo CRM, `/crm`).
+- `api/lead.js` — forma → tekshirish (ism, +998 telefon, honeypot `website`, IP limit, 2 daqiqalik dublikat) → `ADMIN_CHAT_ID` ga xabar + holat tugmalari → `SHEETS_WEBHOOK_URL` (ixtiyoriy). Bot sozlangan-u, hech qayerga yetmasa 502.
+- `api/bot.js` — holat tugmalari (`st:<status>:<id>`, faqat adminlar), `/start` → «Raqamni yuborish» → lid + mijozga avtomatik narxlar; boshqa savollar egasiga yetkaziladi. `api/setup.js` — webhook (`message`, `callback_query`), namunaviy lid, Sheets sinovi.
+- Muhit o'zgaruvchilari: `TELEGRAM_BOT_TOKEN`, `ADMIN_CHAT_ID`, ixtiyoriy `SHEETS_WEBHOOK_URL` (yoki `LEAD_WEBHOOK_URL`). Tokensiz sayt demo rejimda ishlaydi.
+- Lokal: `cd landing-demo && npm run dev` (Telegram'siz sinash — solar bilan bir xil `TELEGRAM_API_BASE=...`).
